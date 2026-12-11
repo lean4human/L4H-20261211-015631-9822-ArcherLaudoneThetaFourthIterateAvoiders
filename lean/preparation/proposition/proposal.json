@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $\\sigma\\in\\{231,312\\}$ and each integer $n\\ge 0$, let $f_n^4(\\sigma)$ count the permutations $\\pi\\in S_n$ that avoid $\\sigma$ and satisfy $\\theta^4(\\pi)=\\pi$. The empty permutation is included at $n=0$.",
+      "id": "fixed-avoider-domain",
+      "lean_fragment": "  let fixedAvoiders (n : ℕ) (pattern : List ℕ) : Set (List ℕ) :=\n    {permutation | permutation.Perm (List.range' 1 n) ∧\n      ¬ contains pattern permutation ∧ (theta^[4]) permutation = permutation}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $S_n$ is the symmetric group on $[n]=\\{1,\\ldots,n\\}$. A permutation $\\pi=\\pi_1\\cdots\\pi_n$ contains the classical pattern $\\sigma=\\sigma_1\\sigma_2\\sigma_3$ if there are indices $1\\le i_1<i_2<i_3\\le n$ such that $\\pi_{i_r}<\\pi_{i_s}$ if and only if $\\sigma_r<\\sigma_s$ for all $r,s\\in\\{1,2,3\\}$. It avoids the pattern if no such indices exist.",
+      "id": "classical-avoidance",
+      "lean_fragment": "  let contains (pattern permutation : List ℕ) : Prop :=\n    ∃ rankValues : ℕ → ℕ,\n      (∀ i, 1 ≤ i → i < pattern.length → rankValues i < rankValues (i + 1)) ∧\n      (∀ i, 1 ≤ i → i ≤ pattern.length → rankValues i ∈ permutation) ∧\n      (pattern.map rankValues).Sublist permutation\n  let fixedAvoiders (n : ℕ) (pattern : List ℕ) : Set (List ℕ) :=\n    {permutation | permutation.Perm (List.range' 1 n) ∧\n      ¬ contains pattern permutation ∧ (theta^[4]) permutation = permutation}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To form the fundamental bijection $\\theta(\\pi)$, write each cycle of $\\pi$ starting at its largest entry and following the action of $\\pi$. Order the cycles by increasing largest entry and erase the parentheses to obtain the one-line notation of $\\theta(\\pi)$. The notation $\\theta^4$ means four compositions of this map. The pattern-avoidance condition is imposed on $\\pi$ itself, and the fixed-point condition allows periods dividing four.",
+      "id": "fundamental-bijection",
+      "lean_fragment": "  let image (permutation : List ℕ) (label : ℕ) : ℕ :=\n    permutation.getD (label - 1) 0\n  let cycleFrom (permutation : List ℕ) (label : ℕ) : List ℕ :=\n    label :: ((List.range permutation.length).map\n      fun i => (image permutation)^[i + 1] label).takeWhile (· ≠ label)\n  let theta (permutation : List ℕ) : List ℕ :=\n    ((List.range' 1 permutation.length).filter fun label =>\n      decide (∀ value ∈ cycleFrom permutation label, value ≤ label)).flatMap\n      (cycleFrom permutation)\n  let contains (pattern permutation : List ℕ) : Prop :=\n    ∃ rankValues : ℕ → ℕ,\n      (∀ i, 1 ≤ i → i < pattern.length → rankValues i < rankValues (i + 1)) ∧\n      (∀ i, 1 ≤ i → i ≤ pattern.length → rankValues i ∈ permutation) ∧\n      (pattern.map rankValues).Sublist permutation\n  let fixedAvoiders (n : ℕ) (pattern : List ℕ) : Set (List ℕ) :=\n    {permutation | permutation.Perm (List.range' 1 n) ∧\n      ¬ contains pattern permutation ∧ (theta^[4]) permutation = permutation}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F_\\sigma^4(x)=\\sum_{n\\ge 0} f_n^4(\\sigma)x^n$.",
+      "id": "ordinary-generating-series",
+      "lean_fragment": "  let series (pattern : List ℕ) : PowerSeries ℤ :=\n    PowerSeries.mk fun n => ((fixedAvoiders n pattern).ncard : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Archer and Laudone conjecture the following identity of formal power series for each of the two patterns.\n\n$$\nF_\\sigma^4(x)=\\frac{1}{1-x-x^2-2x^4-x^5-x^6}.\n$$",
+      "id": "formal-identity",
+      "lean_fragment": "  let x : PowerSeries ℤ := PowerSeries.X\n  ∀ pattern ∈ ({[2, 3, 1], [3, 1, 2]} : Set (List ℕ)),\n    series pattern * (1 - x - x ^ 2 - 2 * x ^ 4 - x ^ 5 - x ^ 6) = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-425fa392ae91e289b5f54fb76e948e076b5cfea3",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the fundamental bijection and the counts of fixed avoiders, then states the authors’ proposed ordinary generating function separately for each pattern.",
+      "credit": "Kassie Archer and Robert P. Laudone proposed this fourth-iterate formula in the second displayed equality of Conjecture 5.6 in their July 2024 preprint Pattern avoidance and the fundamental bijection.",
+      "motivation": "Repeated applications of the fundamental bijection return some pattern-avoiding permutations to their starting point. The conjecture asks whether one explicit counting rule describes this phenomenon at every length for each of two classical patterns.",
+      "statement": "For each $\\sigma\\in\\{231,312\\}$ and each integer $n\\ge 0$, let $f_n^4(\\sigma)$ count the permutations $\\pi\\in S_n$ that avoid $\\sigma$ and satisfy $\\theta^4(\\pi)=\\pi$. The empty permutation is included at $n=0$.\n\nLet $F_\\sigma^4(x)=\\sum_{n\\ge 0} f_n^4(\\sigma)x^n$. Archer and Laudone conjecture the following identity of formal power series for each of the two patterns.\n\n$$\nF_\\sigma^4(x)=\\frac{1}{1-x-x^2-2x^4-x^5-x^6}.\n$$",
+      "title": "Archer–Laudone’s fourth-iterate formula for 231- and 312-avoiders"
+    },
+    "zh": {
+      "contribution": "形式陈述直接定义基本双射和固定规避排列的计数，并将作者给出的普通生成函数写成对两种模式分别成立的恒等式。",
+      "credit": "Kassie Archer 与 Robert P. Laudone 在二〇二四年七月的预印本《Pattern avoidance and the fundamental bijection》中提出这条四次迭代公式，位置是猜想 5.6 的第二条陈列等式。",
+      "motivation": "基本双射反复作用后，一些规避指定模式的排列会回到自身。原作者猜想，针对两种经典模式分别计数时，各个长度的结果遵循同一个显式计数规律。",
+      "statement": "对每个 $\\sigma\\in\\{231,312\\}$ 和每个整数 $n\\ge 0$，令 $f_n^4(\\sigma)$ 为 $S_n$ 中规避 $\\sigma$ 且满足 $\\theta^4(\\pi)=\\pi$ 的排列 $\\pi$ 的个数。当 $n=0$ 时计入空排列。\n\n记 $F_\\sigma^4(x)=\\sum_{n\\ge 0} f_n^4(\\sigma)x^n$。Archer 与 Laudone 猜想，对这两种模式分别成立如下形式幂级数恒等式。\n\n$$\nF_\\sigma^4(x)=\\frac{1}{1-x-x^2-2x^4-x^5-x^6}.\n$$",
+      "title": "Archer 与 Laudone 关于四次迭代固定的 231 与 312 规避排列的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-015631-9822-ArcherLaudoneThetaFourthIterateAvoiders",
+  "review_scope": {
+    "boundary_cases": "At size zero the empty word is the unique permutation, avoids both patterns and is fixed by the cycle concatenation. At sizes one and two classical patterns of length three cannot occur.",
+    "correspondence": {
+      "conclusion": "For each of the two patterns separately, the ordinary generating series times the authors’ denominator equals one in the formal power series ring over the integers.",
+      "correspondence": "The denominator has constant coefficient one and is therefore a unit over the integers. The Lean product identity is equivalent to the paper’s reciprocal identity.",
+      "definitions": "Lists permuting consecutive labels encode one-line permutations. A strictly increasing rank map and a sublist encode classical pattern occurrence. Ordered cycles starting at their maxima encode the forward fundamental bijection.",
+      "hypotheses": "At each size, a counted permutation uses the full label set, avoids the selected pattern in its initial word and returns to that word after four applications of the fundamental bijection.",
+      "reviewer": "site-review-x7SvgDotIZTGUCydgQVdyTEduZ-1oaKlh492HiSnKBk",
+      "scope": "The review covers the explicit fourth-iterate identity. Conjecture 5.6 separately states general rationality and neighboring identities for the third and fifth iterates.",
+      "source_statement": "The source is the second displayed equality in Conjecture 5.6 on page 19 of the first arXiv version. Page 15 defines the counts and ordinary generating series."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the map, containment predicate, counted sets and series directly. The fixed third-iterate theorem corresponds to the preceding equality.",
+    "domains": "The outer quantifier ranges over the two specified length-three patterns. Every nonnegative length is an index of a formal power series with integer coefficients.",
+    "nonvacuity": "The pattern set explicitly has two members. At every size the identity permutation avoids both patterns and is fixed by the fundamental bijection.",
+    "preparer": "site-publication-425fa392ae91e289b5f54fb76e948e076b5cfea3",
+    "reviewer": "site-review-x7SvgDotIZTGUCydgQVdyTEduZ-1oaKlh492HiSnKBk",
+    "source_sha256": "2478d27729a8c1dbc39184a1a4c96aa5151030c3730d7e4f6b321e7bae2c9504",
+    "target_digest": "f7789e8555720e2187215de6d69f438d2193bbe362fb9d9f485f8b5823d6275d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kassie Archer",
+      "Robert P. Laudone"
+    ],
+    "locator": "Section 5, page 19, the second displayed formula in Conjecture 5.6, for the fourth iterate.",
+    "path": "README.md",
+    "prior_credit": "Kassie Archer and Robert P. Laudone stated the fourth-iterate formula in their 2024 preprint.",
+    "revision": "425fa392ae91e289b5f54fb76e948e076b5cfea3",
+    "sha256": "2478d27729a8c1dbc39184a1a4c96aa5151030c3730d7e4f6b321e7bae2c9504"
+  },
+  "source_digest": "2478d27729a8c1dbc39184a1a4c96aa5151030c3730d7e4f6b321e7bae2c9504",
+  "sources": {
+    "README.md": {
+      "sha256": "2478d27729a8c1dbc39184a1a4c96aa5151030c3730d7e4f6b321e7bae2c9504"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let image (permutation : List ℕ) (label : ℕ) : ℕ :=\n    permutation.getD (label - 1) 0\n  let cycleFrom (permutation : List ℕ) (label : ℕ) : List ℕ :=\n    label :: ((List.range permutation.length).map\n      fun i => (image permutation)^[i + 1] label).takeWhile (· ≠ label)\n  let theta (permutation : List ℕ) : List ℕ :=\n    ((List.range' 1 permutation.length).filter fun label =>\n      decide (∀ value ∈ cycleFrom permutation label, value ≤ label)).flatMap\n      (cycleFrom permutation)\n  let contains (pattern permutation : List ℕ) : Prop :=\n    ∃ rankValues : ℕ → ℕ,\n      (∀ i, 1 ≤ i → i < pattern.length → rankValues i < rankValues (i + 1)) ∧\n      (∀ i, 1 ≤ i → i ≤ pattern.length → rankValues i ∈ permutation) ∧\n      (pattern.map rankValues).Sublist permutation\n  let fixedAvoiders (n : ℕ) (pattern : List ℕ) : Set (List ℕ) :=\n    {permutation | permutation.Perm (List.range' 1 n) ∧\n      ¬ contains pattern permutation ∧ (theta^[4]) permutation = permutation}\n  let series (pattern : List ℕ) : PowerSeries ℤ :=\n    PowerSeries.mk fun n => ((fixedAvoiders n pattern).ncard : ℤ)\n  let x : PowerSeries ℤ := PowerSeries.X\n  ∀ pattern ∈ ({[2, 3, 1], [3, 1, 2]} : Set (List ℕ)),\n    series pattern * (1 - x - x ^ 2 - 2 * x ^ 4 - x ^ 5 - x ^ 6) = 1\n",
+    "state": "preparing",
+    "target_digest": "f7789e8555720e2187215de6d69f438d2193bbe362fb9d9f485f8b5823d6275d"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想询问，两种模式下被基本双射四次迭代固定的规避排列，是否在所有长度上都由同一个显式有理生成函数计数。"
         }
       },
+      "review": {
+        "boundary_cases": "At size zero the empty word is the unique permutation, avoids both patterns and is fixed by the cycle concatenation. At sizes one and two classical patterns of length three cannot occur.",
+        "correspondence": {
+          "conclusion": "For each of the two patterns separately, the ordinary generating series times the authors’ denominator equals one in the formal power series ring over the integers.",
+          "correspondence": "The denominator has constant coefficient one and is therefore a unit over the integers. The Lean product identity is equivalent to the paper’s reciprocal identity.",
+          "definitions": "Lists permuting consecutive labels encode one-line permutations. A strictly increasing rank map and a sublist encode classical pattern occurrence. Ordered cycles starting at their maxima encode the forward fundamental bijection.",
+          "hypotheses": "At each size, a counted permutation uses the full label set, avoids the selected pattern in its initial word and returns to that word after four applications of the fundamental bijection.",
+          "reviewer": "site-review-x7SvgDotIZTGUCydgQVdyTEduZ-1oaKlh492HiSnKBk",
+          "scope": "The review covers the explicit fourth-iterate identity. Conjecture 5.6 separately states general rationality and neighboring identities for the third and fifth iterates.",
+          "source_statement": "The source is the second displayed equality in Conjecture 5.6 on page 19 of the first arXiv version. Page 15 defines the counts and ordinary generating series."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the map, containment predicate, counted sets and series directly. The fixed third-iterate theorem corresponds to the preceding equality.",
+        "domains": "The outer quantifier ranges over the two specified length-three patterns. Every nonnegative length is an index of a formal power series with integer coefficients.",
+        "evidence": {
+          "audit_sha256": "b0ad897b16aa01adc809ef490b1f261c3efa8bf51bf5c62db6c93156337e10d8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4bfdb1bd54d0c3de70a70b6501aace4b23adbb967a0d53408a925bc8dd63f945"
+        },
+        "nonvacuity": "The pattern set explicitly has two members. At every size the identity permutation avoids both patterns and is fixed by the fundamental bijection.",
+        "preparer": "site-publication-425fa392ae91e289b5f54fb76e948e076b5cfea3",
+        "reviewer": "site-review-x7SvgDotIZTGUCydgQVdyTEduZ-1oaKlh492HiSnKBk",
+        "source_sha256": "2478d27729a8c1dbc39184a1a4c96aa5151030c3730d7e4f6b321e7bae2c9504",
+        "target_digest": "f7789e8555720e2187215de6d69f438d2193bbe362fb9d9f485f8b5823d6275d"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "425fa392ae91e289b5f54fb76e948e076b5cfea3",
         "sha256": "2478d27729a8c1dbc39184a1a4c96aa5151030c3730d7e4f6b321e7bae2c9504"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7789e8555720e2187215de6d69f438d2193bbe362fb9d9f485f8b5823d6275d"
     }
   }
