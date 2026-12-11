@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015631-9822-ArcherLaudoneThetaFourthIterateAvoiders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $\\sigma\\in\\{231,312\\}$ and each integer $n\\ge 0$, let $f_n^4(\\sigma)$ count the permutations $\\pi\\in S_n$ that avoid $\\sigma$ and satisfy $\\theta^4(\\pi)=\\pi$. The empty permutation is included at $n=0$.\n\nLet $F_\\sigma^4(x)=\\sum_{n\\ge 0} f_n^4(\\sigma)x^n$. Archer and Laudone conjecture the following identity of formal power series for each of the two patterns.\n\n$$\nF_\\sigma^4(x)=\\frac{1}{1-x-x^2-2x^4-x^5-x^6}.\n$$",
+          "title": "Archer–Laudone’s fourth-iterate formula for 231- and 312-avoiders",
+          "value": "The conjecture asks whether one explicit rational generating series counts the fourth-iterate fixed avoiders of each of the two patterns at every length."
+        },
+        "zh": {
+          "statement": "对每个 $\\sigma\\in\\{231,312\\}$ 和每个整数 $n\\ge 0$，令 $f_n^4(\\sigma)$ 为 $S_n$ 中规避 $\\sigma$ 且满足 $\\theta^4(\\pi)=\\pi$ 的排列 $\\pi$ 的个数。当 $n=0$ 时计入空排列。\n\n记 $F_\\sigma^4(x)=\\sum_{n\\ge 0} f_n^4(\\sigma)x^n$。Archer 与 Laudone 猜想，对这两种模式分别成立如下形式幂级数恒等式。\n\n$$\nF_\\sigma^4(x)=\\frac{1}{1-x-x^2-2x^4-x^5-x^6}.\n$$",
+          "title": "Archer 与 Laudone 关于四次迭代固定的 231 与 312 规避排列的猜想",
+          "value": "该猜想询问，两种模式下被基本双射四次迭代固定的规避排列，是否在所有长度上都由同一个显式有理生成函数计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Robert P. Laudone"
+        ],
+        "locator": "Section 5, page 19, the second displayed formula in Conjecture 5.6, for the fourth iterate.",
+        "path": "README.md",
+        "prior_credit": "Kassie Archer and Robert P. Laudone stated the fourth-iterate formula in their 2024 preprint.",
+        "revision": "425fa392ae91e289b5f54fb76e948e076b5cfea3",
+        "sha256": "2478d27729a8c1dbc39184a1a4c96aa5151030c3730d7e4f6b321e7bae2c9504"
+      },
+      "state": "preparing",
+      "target_digest": "f7789e8555720e2187215de6d69f438d2193bbe362fb9d9f485f8b5823d6275d"
+    }
+  }
 }
