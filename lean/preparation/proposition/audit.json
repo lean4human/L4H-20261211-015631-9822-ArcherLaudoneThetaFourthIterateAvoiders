@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The only permutation of the empty set is the empty list. It is fixed by the cycle map and has no three-entry sublist, giving count one.",
+      "clause": "fixed-avoider-domain",
+      "conclusion": "Membership in the Lean set picks exactly the permutations counted by the authors’ fourth-iterate fixed avoider count at the given size and pattern.",
+      "definitions": "A list permuting the consecutive labels gives exactly one element of the symmetric group in one-line notation, with no duplication from the choice of cycle representation.",
+      "dependencies": "Mathlib list permutation encodes the finite domain and set cardinality counts the satisfying words, independently of how the permutations are represented in cycles.",
+      "hypotheses": "The set tests the full label set without repetition, absence of the given classical pattern, and equality with the starting word after four compositions.",
+      "nonvacuity": "The identity belongs to each counted set at every size. Its cycles are singletons and its increasing word avoids both specified patterns.",
+      "quantifiers": "The series uses every natural size. Each counted object is one list permuting the labels from one through that size for the selected pattern.",
+      "scope_and_credit": "Archer and Laudone define the counts at the opening of Section 5 on page 15. The fourth iterate is selected by their second displayed equality on page 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Words shorter than three entries have no sublist of the required length. Each selected pattern contains the three distinct ranks one, two, and three exactly once.",
+      "clause": "classical-avoidance",
+      "conclusion": "Negating occurrence gives avoidance of the chosen pattern in the starting word. Pairwise comparisons of the selected values and the corresponding ranks agree in both directions.",
+      "definitions": "An increasing choice of values for adjacent ranks forces all three values into strict rank order. Conversely, the values of an occurrence define such a map on those ranks, and it extends arbitrarily outside them.",
+      "dependencies": "Mathlib list map and sublist supply the occurrence encoding. Strict rank ordering and the three explicit ranks establish the equivalence with the authors’ definition.",
+      "hypotheses": "The mapped pattern must be a sublist, so the positions can have gaps. For these patterns, every rank occurs, so each selected value belongs to the word as the target also requires.",
+      "nonvacuity": "An increasing word avoids both patterns. Each pattern word contains that same pattern using its own entries in their displayed order.",
+      "quantifiers": "For each selected pattern and each permutation, occurrence is existential over values for the three ranks and three increasing positions supplied by the sublist relation.",
+      "scope_and_credit": "Archer and Laudone define classical containment by relative order at increasing indices on page 2 and apply avoidance to the initial word on page 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word maps to itself and a singleton cycle contributes its label once. Minimal periods one, two and four all qualify under the fixed-point condition.",
+      "clause": "fundamental-bijection",
+      "conclusion": "Filtering labels in increasing order and concatenating the selected cycles gives the authors’ forward map. The fourfold composition is compared with the initial word.",
+      "definitions": "The entry at index one less than the label gives its image. The cycle traversal follows images up to the first return and the maximum test selects just one starting label per cycle.",
+      "dependencies": "Mathlib list range, bounded traversal and function iteration implement the map. The selected cycles appear once each in the output, which permutes the same labels.",
+      "hypotheses": "For a valid permutation, every image is a valid label and a cycle returns within the length of the word. The default lookup value is unused at any of the four iterations.",
+      "nonvacuity": "The identity word is fixed at every size. The example on page 2 exhibits both the forward order within cycles and the increasing order of the cycle maxima.",
+      "quantifiers": "The construction examines each label from one through the permutation length. The resulting map is applied four times to the given permutation.",
+      "scope_and_credit": "Section 2 gives the forward bijection, page 15 gives the fixed-point convention, and the second displayed equality on page 19 chooses the fourth iterate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient sequence starts at degree zero, where the single empty permutation contributes one for either pattern.",
+      "clause": "ordinary-generating-series",
+      "conclusion": "The size index gives the exponent of the formal variable, with exactly the corresponding fixed avoider count as its coefficient.",
+      "definitions": "The series constructor uses the cardinality of the fixed avoider set at that index and coerces the natural count to an integer.",
+      "dependencies": "Mathlib supplies set cardinality and the formal series constructor. The construction requires no convergence assumption because the series is formal.",
+      "hypotheses": "Each counted set is finite because its elements permute a fixed finite list, so its cardinality is a genuine count at every coefficient.",
+      "nonvacuity": "The series exists at all degrees and the identity permutation supplies at least one counted element for every degree.",
+      "quantifiers": "Each nonnegative size is a coefficient index, and each of the two patterns selects its own ordinary generating series.",
+      "scope_and_credit": "Archer and Laudone define this ordinary series from the fixed avoider counts at the start of Section 5 on page 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit constant term permits the reciprocal and sets its constant term to one. There is no cubic term in the denominator.",
+      "clause": "formal-identity",
+      "conclusion": "Lean multiplies by the denominator with negative terms of degrees one, two, four, five and six and coefficient negative two at degree four, and equates the product with one.",
+      "definitions": "The variable is the formal series variable. A series with constant coefficient one is a unit over the integers, so its unique inverse represents the paper’s reciprocal.",
+      "dependencies": "Mathlib supplies formal series multiplication. Multiplication by the inverse of the unit denominator yields the authors’ displayed form.",
+      "hypotheses": "The series uses exactly the previously stated fixed avoider conditions for each pattern. Formal series multiplication does not require analytic convergence.",
+      "nonvacuity": "The pattern set has two explicit members and the identity determines each coefficient, including the testable sixth fixed avoider count.",
+      "quantifiers": "The final universal quantifier ranges over each listed pattern separately. Equality of formal series applies at every nonnegative coefficient index.",
+      "scope_and_credit": "The positive identity is the second displayed equality of Archer and Laudone’s Conjecture 5.6 on page 19. The preceding and following equalities specify other iterates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4bfdb1bd54d0c3de70a70b6501aace4b23adbb967a0d53408a925bc8dd63f945",
+  "repository": "lean4human/L4H-20261211-015631-9822-ArcherLaudoneThetaFourthIterateAvoiders",
+  "reviewer_operation": "site-review-x7SvgDotIZTGUCydgQVdyTEduZ-1oaKlh492HiSnKBk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original preprint defines patterns and the fundamental bijection on page 2 and defines the fixed avoider counts and ordinary generating functions on page 15. Page 19 gives the complete fourth-iterate claim in the second equality of Conjecture 5.6. The anchored clauses cover both patterns, every nonnegative size, the empty word, avoidance in the initial permutation, the forward fourfold fixed condition, all denominator coefficients, and the positive statement of the identity.",
+  "source_digest": "2478d27729a8c1dbc39184a1a4c96aa5151030c3730d7e4f6b321e7bae2c9504",
+  "target_id": "proposition"
+}
